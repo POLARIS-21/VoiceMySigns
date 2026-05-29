@@ -1,0 +1,8 @@
+cd "c:\Github\mini project web copy\hand-gesture-recognition-mediapipe"
+.\.venv\Scripts\Activate.ps1
+python web_app.py
+
+http://127.0.0.1:5000
+
+deactivate
+cd "c:\Github\mini project web copy\hand-gesture-recognition-mediapipe" ; python web_app.py

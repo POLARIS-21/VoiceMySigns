@@ -1,3 +1,11 @@
+Keybindings (runtime):
+- Press `a` to toggle the ASL overlay (top-right prediction box).
+- Press `l` to toggle ASL logging (writes to `logs/asl_predictions.csv`).
+- Press `Esc` to exit the app.
+
+ASL Logging:
+- Enable via CLI flag: `python app.py --log_asl` or toggle with `l` during runtime. The logs are stored as `logs/asl_predictions.csv` with fields: timestamp, frame, label, confidence, smoothed_label, avg_conf, hand_sign.
+
 # hand-gesture-recognition-using-mediapipe
 Estimate hand pose using MediaPipe (Python version).<br> This is a sample 
 program that recognizes hand signs and finger gestures with a simple MLP using the detected key points.
@@ -71,6 +79,17 @@ This is a model training script for hand sign recognition.
 This is a model training script for finger gesture recognition.
 
 ### model/keypoint_classifier
+### Web UI (Flask)
+The project includes a simple web frontend that streams the inference frames and renders a responsive fullscreen UI using Flask.
+
+Run the web app (PowerShell):
+```powershell
+cd "C:\Github\hand gesture - Copy\hand-gesture-recognition-mediapipe"
+..\venv\Scripts\python.exe web_app.py
+```
+
+Then open http://localhost:5000 in your browser to view the full-screen UI. Use `A` to toggle the ASL overlay and `L` to toggle logging.
+
 This directory stores files related to hand sign recognition.<br>
 The following files are stored.
 * Training data(keypoint.csv)
@@ -148,3 +167,16 @@ Nikita Kiselov(https://github.com/kinivi)
  
 # License 
 hand-gesture-recognition-using-mediapipe is under [Apache v2 license](LICENSE).
+
+## ASL Alphabet Recognition (optional)
+This project now supports plugging in an optional TFLite ASL alphabet classifier that predicts A–Z from keypoint landmarks.
+
+Steps to enable:
+1. Place a TFLite model into `model/asl_classifier/asl_classifier.tflite`.
+2. Add a `asl_labels.csv` listing one label per line (default provided: A–Z).
+3. Run the demo. The overlay for ASL predictions appears in the top-right by default. Press `a` to toggle the ASL overlay.
+
+Notes:
+- The `model/asl_classifier/asl_classifier.py` wrapper expects the same input format used in the main keypoint classifier (flattened normalized landmarks).
+- If the TFLite model or `tf` package is missing, the app runs normally but ASL annotations will display `N/A`.
+- For best results, use a model trained on MediaPipe landmarks (not raw images), and ensure labels are ordered to match the model's output.

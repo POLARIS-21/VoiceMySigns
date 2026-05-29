@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice my Signs - Hand Gesture Recognition</title>
+  <link rel="stylesheet" href="/static/main.css" />
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- Header -->
+    <div class="navbar">
+      <div class="navbar-brand">
+        <span class="brand-icon">🤟</span>
+        <h1 class="brand-title">Voice my Signs</h1>
+      </div>
+      <div class="navbar-info">
+        <span class="status-indicator">
+          <span class="status-dot"></span>
+          <span id="status-text">Ready</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- Video Section -->
+      <div class="video-section">
+        <div class="video-wrap" aria-hidden="false">
+          <div class="video-box">
+            <img id="video" src="/video_feed" alt="video feed" />
+            <div class="live-dot" aria-hidden="true">● LIVE</div>
+            <div class="video-label">Camera Feed</div>
+          </div>
+        </div>
+        <div class="quick-controls">
+          <button id="toggle-asl" class="btn btn-secondary" title="Toggle ASL Recognition (A)">
+            <span class="btn-icon">👁️</span> ASL
+          </button>
+          <button id="toggle-logging" class="btn btn-secondary" title="Toggle Logging (L)">
+            <span class="btn-icon">📝</span> Log
+          </button>
+        </div>
+      </div>
+
+      <!-- Info Panel -->
+      <div class="info-box">
+        <!-- Recognized Text Section -->
+        <div class="panel-section">
+          <h2 class="section-title">
+            <span class="title-icon">📝</span> Recognized Text
+          </h2>
+          <div id="recognized-text" class="recognized-text">Position your hands in the frame.<br/>Translated text will appear here as you sign.</div>
+        </div>
+
+        <!-- Confidence Section -->
+        <div class="panel-section">
+          <h3 class="section-title">
+            <span class="title-icon">📊</span> Confidence Score
+          </h3>
+          <div class="confidence">
+            <div class="bar-wrap">
+              <div class="bar-bg"><div id="bar-fill" class="bar-fill" style="width:0%"></div></div>
+              <div id="bar-percent" class="bar-percent">0%</div>
+            </div>
+            <div id="topk" class="topk">
+              <!-- topk items are rendered here by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button id="speak-btn" class="btn btn-primary">
+            <span class="btn-icon">🔊</span> Speak
+          </button>
+          <button id="copy-btn" class="btn btn-primary">
+            <span class="btn-icon">📋</span> Copy
+          </button>
+          <button id="clear-btn" class="btn btn-danger">
+            <span class="btn-icon">🗑️</span> Clear
+          </button>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="tips-section">
+          <h4 class="tips-title">💡 Tips</h4>
+          <ul class="tips-list">
+            <li>Position your hands clearly in the frame</li>
+            <li>Ensure good lighting for best accuracy</li>
+            <li>Press <kbd>A</kbd> to toggle ASL recognition</li>
+            <li>Press <kbd>L</kbd> to toggle logging</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>🤟 Hand Gesture Recognition powered by MediaPipe</p>
+    </div>
+  </div>
+  <script src="/static/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Core dependencies (pinned / minimum versions requested)
+# Note: `mediapipe==0.8.1` is not available from PyPI on some platforms/Python
+# versions. Use a permissive constraint so pip can pick a compatible, available
+# wheel. If you specifically need 0.8.1, you'll need to build from source
+# (more complex) or use an older Python where wheels are available.
+mediapipe>=0.8.1,<0.11.0
+opencv-python>=3.4.2
+tensorflow>=2.3.0
+
+# Optional: only required when creating a TFLite from an LSTM model
+# `tf-nightly` frequently conflicts with other packages (notably `mediapipe`'s
+# protobuf constraints). Install `tf-nightly` only in a separate virtual
+# environment when you actually need it. For now the project requirements
+# leave it out to avoid dependency resolution errors.
+# tf-nightly>=2.5.0.dev
+
+# Optional: only needed if you want to display confusion matrix
+scikit-learn>=0.23.2
+matplotlib>=3.3.2
+flask>=2.0.0
+flask-cors>=3.0.0
